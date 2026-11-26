@@ -1,5 +1,5 @@
 {
-  "techStack": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Node.js", "Python", ".NET", "SQL", "MongoDB", "Laravel", "Angular", "Git", "Agentic AI"],
+  "techStack": ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Node.js", "SQL", "Git", "Agentic AI", "AI development with OpenCode"],
   "softSkills": ["Adaptability", "Self-learning", "Integrity", "Organization", "Teamwork", "Cooperation", "Time management"],
   "languages": [
     { "name": "Spanish", "proficiency": "Native" },

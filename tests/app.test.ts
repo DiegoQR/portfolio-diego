@@ -18,7 +18,35 @@ test('renders the portfolio without runtime errors or invented projects', async 
   await expect(page.locator('#projects article')).toHaveCount(0);
   await expect(page.locator('#projects a')).toHaveCount(0);
   await expect(page.locator('#education summary')).toHaveCount(0);
+  const linksOpenSafelyInNewTabs = await page.locator('a').evaluateAll((elements) => (
+    elements as HTMLAnchorElement[]
+  ).every((anchor) => (
+    anchor.target === '_blank'
+    && anchor.relList.contains('noopener')
+    && anchor.relList.contains('noreferrer')
+  )));
+  expect(linksOpenSafelyInNewTabs).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('publishes social metadata and serves the 1200×630 preview image', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\//);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Diego Quiñones | Software Developer');
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+  const openGraphImage = await page.locator('meta[property="og:image"]').getAttribute('content');
+  const twitterImage = await page.locator('meta[name="twitter:image"]').getAttribute('content');
+  expect(openGraphImage).toContain('/og-image.png');
+  expect(twitterImage).toBe(openGraphImage);
+
+  const imageResponse = await page.request.get(new URL('/og-image.png', page.url()).toString());
+  expect(imageResponse.ok()).toBe(true);
+  const imageBytes = await imageResponse.body();
+  expect([...imageBytes.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+  expect(imageBytes.readUInt32BE(16)).toBe(1200);
+  expect(imageBytes.readUInt32BE(20)).toBe(630);
 });
 
 test('fits narrow and wide layouts without horizontal overflow', async ({ page }) => {
@@ -31,13 +59,17 @@ test('fits narrow and wide layouts without horizontal overflow', async ({ page }
   }
 });
 
-test('supports keyboard skip navigation and reduced motion', async ({ page }) => {
+test('opens keyboard skip navigation in a new tab and respects reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  const skipLink = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skipLink).toBeFocused();
+  const popupPromise = page.waitForEvent('popup');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('main')).toBeFocused();
+  const popup = await popupPromise;
+  await expect(popup).toHaveURL(/#main$/);
+  await expect(popup.getByRole('main')).toBeVisible();
   const scrollBehavior = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
   expect(scrollBehavior).toBe('auto');
 });

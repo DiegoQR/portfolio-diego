@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite --host",
+    "generate:og": "node scripts/generate-og-image.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('navigates to sections and moves focus to the destination', async ({ page }) => {
+test('opens section navigation links in a new tab', async ({ page }) => {
   await page.goto('/');
   const menuButton = page.getByRole('button', { name: /menu/i });
   const isMobileMenu = await menuButton.isVisible();
@@ -13,10 +13,13 @@ test('navigates to sections and moves focus to the destination', async ({ page }
     { label: 'Home', heading: 'Diego Quiñones', id: 'home' },
   ]) {
     if (isMobileMenu) await menuButton.click();
+    const popupPromise = page.waitForEvent('popup');
     await page.getByRole('navigation').getByRole('link', { name: section.label, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`#${section.id}$`));
-    await expect(page.getByRole('region', { name: section.heading, exact: true })).toBeFocused();
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL(new RegExp(`#${section.id}$`));
+    await expect(popup.getByRole('region', { name: section.heading, exact: true })).toBeVisible();
     if (isMobileMenu) await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await popup.close();
   }
 });
 

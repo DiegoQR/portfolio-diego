@@ -1,6 +1,46 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
+test('gives each decorative hero ring a distinct gyroscope rotation', async ({ page }) => {
+  await page.goto('/');
+
+  const ringAnimations = await page.locator('.hero-orbit-ring').evaluateAll((rings) => (
+    rings.map((ring) => {
+      const styles = getComputedStyle(ring);
+      return { direction: styles.animationDirection, duration: styles.animationDuration, name: styles.animationName };
+    })
+  ));
+
+  expect(ringAnimations).toEqual([
+    { direction: 'normal', duration: '40s', name: 'hero-gyroscope-spin-x' },
+    { direction: 'reverse', duration: '32s', name: 'hero-gyroscope-spin-y' },
+    { direction: 'normal', duration: '24s', name: 'hero-gyroscope-spin-x' },
+    { direction: 'reverse', duration: '18s', name: 'hero-gyroscope-spin-y' },
+  ]);
+  await expect(page.locator('.hero-orbit')).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('changes the visible orientation of a ring as it animates', async ({ page }) => {
+  await page.goto('/');
+  const outerRing = page.locator('.hero-orbit-ring-outer');
+  const startingTransform = await outerRing.evaluate((ring) => getComputedStyle(ring).transform);
+
+  await expect.poll(
+    () => outerRing.evaluate((ring) => getComputedStyle(ring).transform),
+    { timeout: 2_000 },
+  ).not.toBe(startingTransform);
+});
+
+test('keeps all decorative hero rings still when reduced motion is preferred', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+
+  const animationNames = await page.locator('.hero-orbit-ring').evaluateAll((rings) => (
+    rings.map((ring) => getComputedStyle(ring).animationName)
+  ));
+  expect(animationNames).toEqual(['none', 'none', 'none', 'none']);
+});
+
 test('contact link addresses Diego with the exact requested email message', async ({ page }) => {
   await page.goto('/');
   const href = await page.getByRole('link', { name: 'Contact Me', exact: true }).getAttribute('href');

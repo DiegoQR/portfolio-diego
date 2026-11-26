@@ -13,6 +13,18 @@ npm run dev
 
 Open the local URL printed by Vite. For a production preview, run `npm run build` followed by `npm run preview`.
 
+## Social sharing
+
+The page includes Open Graph and X/Twitter Card metadata plus a 1200×630 PNG preview at `/og-image.png`. Set `VITE_SITE_URL` to the public HTTPS site origin (without a trailing slash) when building for production so canonical and image URLs are absolute. For example:
+
+```sh
+VITE_SITE_URL=https://portfolio.example.com npm run build
+```
+
+In PowerShell, set `$env:VITE_SITE_URL = "https://portfolio.example.com"` before running `npm run build`. Run `npm run generate:og` to recreate the image after changing its design.
+
+Social networks cache link previews; after publishing or changing the image, use each platform’s link debugger or wait for its cache to refresh.
+
 ## Verify
 
 Install the test browser once:
@@ -37,6 +49,8 @@ Playwright builds and serves the production site automatically. Tests cover desk
 assets/
   CV/                    PDF used by the download link
   info/                  Editable profile, skills, experience, projects, education
+public/                  Static assets, including the social preview image
+scripts/                 Local asset-generation utilities
 src/
   components/            Reusable navigation, footer, section, dates, skill lists
   data/                  Typed JSON exports and document asset resolution

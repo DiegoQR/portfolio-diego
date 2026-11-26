@@ -18,8 +18,8 @@ export function Projects() {
               <SkillList skills={project.technologies} />
               {(project.liveUrl || project.repositoryUrl) && (
                 <div className="mt-6 flex flex-wrap gap-3">
-                  {project.liveUrl && <a className="button button-secondary" href={project.liveUrl} aria-label={`View live project: ${project.title}`}>Live project</a>}
-                  {project.repositoryUrl && <a className="button button-secondary" href={project.repositoryUrl} aria-label={`GitHub repository: ${project.title}`}>GitHub repository</a>}
+                  {project.liveUrl && <a className="button button-secondary" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`View live project: ${project.title}`}>Live project</a>}
+                  {project.repositoryUrl && <a className="button button-secondary" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub repository: ${project.title}`}>GitHub repository</a>}
                 </div>
               )}
             </article>

@@ -17,14 +17,12 @@ This project is a web portfolio designed to showcase the work experience and ach
 
 ## Project Structure
 - **`assets/CV`**: Contains Diego's CV for display on the page.
-- **`assets/media`**: Stores media assets for the portfolio (e.g., personal photos).
-- **`assets/work/[CompanyName]`**: Holds documents related to work experience at each company (e.g., certificates, letters).
-- **`assets/studies/[CourseName]`**: Contains educational documents (e.g., certificates, notes, titles).
 - **`assets/info`**: Includes JSON files that detail work experience, course experience, tech stack, soft skills, and languages spoken.
 
 ## Coding Conventions
 - Use Camel Case for all variable names (e.g., `workExperience`).
 - Test files should be named according to the component they are testing (e.g., `componentName.test.ts`).
+- Animations must respect `prefers-reduced-motion` and keep content accessible when motion is disabled.
 
 ## Documentation and Memory Management
 - Review `MEMORY.md` at the start of each task to understand the project status and prior decisions.

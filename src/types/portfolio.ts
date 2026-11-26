@@ -14,7 +14,7 @@ export interface EducationEntry {
   startDate: string;
   endDate: string | null;
   achievements: string[];
-  documents: { label: string; path: string }[];
+  documents: string[];
 }
 
 export interface Project {
