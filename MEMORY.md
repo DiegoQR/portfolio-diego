@@ -1,7 +1,8 @@
 # Project Memory
 
-## Current state (2026-10-11)
+## Current state (2026-11-26)
 - GitHub MCP is configured for PAT auth using `GITHUB_PERSONAL_ACCESS_TOKEN`; OAuth is disabled and the secret stays out of `opencode.json`.
+- Project OpenCode config uses `mcp.servers` for Context7 and Chrome DevTools MCP; it runs through `npx` without a project dependency. The Chrome DevTools server handshake timed out in WSL during verification, though its CLI starts successfully.
 - Implemented the approved English-language portfolio in React, TypeScript, Vite, and Tailwind CSS.
 - Node 22.13+ within Node 22 is required; package-lock.json records installed versions.
 - Sections: Home, About Me, Experience, Projects, Education & Courses, and footer.
@@ -22,7 +23,8 @@
 - assets/info/projects.json contains a template marked isPlaceholder; placeholders are not published.
 - Projects displays an empty state until real project details are supplied.
 - Missing project URLs hide their buttons; education image URLs are stored as strings in education.json.
-- Each education Docs button opens an accessible, wrapping image carousel dialog; no dependency was added.
+- Each education Docs button opens an accessible, centered wrapping image carousel dialog; its Docs control includes a decorative, 1.25em react-icons file-text icon. Footer LinkedIn and GitHub links use decorative, 1.25em brand icons.
+- My Tech Stack tags use technology-specific decorative icons; Tech Stack and Soft Skills use the filled instrument-label tag style. Project technology tags retain the original styling.
 - Download uses assets/CV/Diego Quinones - CV.pdf; original supplied PDF is preserved in assets/.
 
 ## Verification and environment
@@ -38,7 +40,7 @@
 - All rendered and data-driven anchor links open in a new tab with `noopener noreferrer`; tests cover link attributes and section/skip-link behavior.
 - Open Graph and X/Twitter Card tags are in `index.html`; production builds must set `VITE_SITE_URL` for absolute canonical and social image URLs.
 - `public/og-image.png` is a generated 1200×630 portfolio-branded share image; `npm run generate:og` recreates it without dependencies.
-- All 32 Playwright checks pass across desktop and mobile, including education carousel wrap, keyboard close, focus return, and single-image behavior.
+- All 34 Playwright checks pass across desktop and mobile, including technology-tag icons and styling, decorative education/footer icons, carousel wrap, keyboard close, focus return, and single-image behavior; lint and production build pass.
 
 ## Workflow
 - Propose changes and obtain approval before implementation; notify before installing dependencies.

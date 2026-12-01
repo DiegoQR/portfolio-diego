@@ -10,8 +10,8 @@ export function About() {
         <p>{profile.hobbies}</p>
       </div>
       <div className="mt-12 space-y-9">
-        <div><h3 className="subheading">My Tech Stack</h3><SkillList skills={skills.techStack} /></div>
-        <div><h3 className="subheading">My Soft Skills</h3><SkillList skills={skills.softSkills} /></div>
+        <div><h3 className="subheading">My Tech Stack</h3><SkillList skills={skills.techStack} variant="technology" /></div>
+        <div><h3 className="subheading">My Soft Skills</h3><SkillList skills={skills.softSkills} variant="soft-skill" /></div>
         <div>
           <h3 className="subheading">My Languages</h3>
           <ul className="flex flex-wrap gap-x-10 gap-y-4">

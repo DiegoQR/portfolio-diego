@@ -6,6 +6,8 @@ test('opens an accessible education document carousel and wraps image navigation
   const degreeTitle = 'Professional Degree in Software Systems Engineering';
   const openButton = page.getByRole('button', { name: `Docs for ${degreeTitle}` });
   await expect(openButton).toHaveText('Docs');
+  await expect(openButton.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  await expect(openButton.locator('svg')).toHaveAttribute('width', '1.25em');
   await openButton.click();
 
   const dialog = page.getByRole('dialog', { name: degreeTitle });

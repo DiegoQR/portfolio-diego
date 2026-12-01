@@ -29,6 +29,20 @@ test('renders the portfolio without runtime errors or invented projects', async 
   expect(errors).toEqual([]);
 });
 
+test('shows technology icons and distinct tags for tech stack and soft skills', async ({ page }) => {
+  await page.goto('/');
+
+  const technologyTags = page.getByRole('heading', { name: 'My Tech Stack' }).locator('..').locator('.skill-tag');
+  await expect(technologyTags).toHaveCount(10);
+  await expect(technologyTags.locator('svg[aria-hidden="true"]')).toHaveCount(10);
+  await expect(technologyTags.first()).toHaveClass(/skill-tag--technology/);
+
+  const softSkillTags = page.getByRole('heading', { name: 'My Soft Skills' }).locator('..').locator('.skill-tag');
+  await expect(softSkillTags).toHaveCount(7);
+  await expect(softSkillTags.locator('svg')).toHaveCount(0);
+  await expect(softSkillTags.first()).toHaveClass(/skill-tag--soft-skill/);
+});
+
 test('publishes social metadata and serves the 1200×630 preview image', async ({ page }) => {
   await page.goto('/');
 

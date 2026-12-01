@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { LuFileText } from 'react-icons/lu';
 
 interface DocumentCarouselProps {
   documents: string[];
@@ -45,6 +46,7 @@ export function DocumentCarousel({ documents, title }: DocumentCarouselProps) {
         aria-label={`Docs for ${title}`}
         onClick={openCarousel}
       >
+        <LuFileText size="1.25em" aria-hidden="true" focusable="false" />
         Docs
       </button>
       <dialog

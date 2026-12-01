@@ -85,6 +85,8 @@
   .section-title::before { display: block; width: 2rem; height: 3px; margin-bottom: 1rem; background: #e87952; content: ""; }
   .subheading { margin-bottom: 1rem; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.025em; }
   .skill-tag { padding: 0.45rem 0.75rem; border: 1px solid var(--color-line); background: transparent; font-family: var(--font-mono); font-size: 0.8rem; }
+  .skill-tag--technology, .skill-tag--soft-skill { display: inline-flex; min-height: 2.25rem; align-items: center; gap: 0.55rem; padding: 0.5rem 0.8rem; border-left: 3px solid var(--color-accent); background: var(--color-mist); }
+  .skill-tag-icon { flex: none; color: var(--color-accent); font-size: 1.1rem; }
   .experience-section { background: var(--color-mist); }
   .timeline { border-left: 1px solid #9da89a; margin-left: 0.4rem; }
   .timeline-entry { position: relative; padding-left: 2rem; padding-bottom: 3.5rem; }
@@ -95,9 +97,9 @@
   .achievement-list li + li { margin-top: 0.65rem; }
   .achievement-list li::marker { color: var(--color-accent); font-size: 0.75em; }
   .empty-state { position: relative; padding: 1.5rem; border: 1px dashed var(--color-line); color: var(--color-muted); }
-  .documents-button { min-height: 44px; padding: 0.65rem 1rem; border: 1px solid var(--color-ink); background: transparent; color: var(--color-ink); font-family: var(--font-mono); font-size: 0.8rem; }
+  .documents-button { display: inline-flex; min-height: 44px; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem; border: 1px solid var(--color-ink); background: transparent; color: var(--color-ink); font-family: var(--font-mono); font-size: 0.8rem; }
   .documents-button:hover { background: var(--color-mist); }
-  .document-dialog { width: min(92vw, 76rem); max-width: none; max-height: 90dvh; padding: 0; overflow: auto; border: 1px solid rgb(242 235 221 / 30%); background: var(--color-ink); color: var(--color-paper); }
+  .document-dialog { position: fixed; inset: 0; width: min(92vw, 76rem); max-width: none; max-height: 90dvh; margin: auto; padding: 0; overflow: auto; border: 1px solid rgb(242 235 221 / 30%); background: var(--color-ink); color: var(--color-paper); }
   .document-dialog::backdrop { background: rgb(10 17 29 / 82%); backdrop-filter: blur(4px); }
   .document-dialog-content { padding: clamp(1rem, 3vw, 2rem); }
   .document-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
