@@ -9,9 +9,7 @@ interface SectionProps {
 
 export function Section({ id, title, children, className = '' }: SectionProps) {
   const sectionElement = useRef<HTMLElement>(null);
-  const [isRevealed, setIsRevealed] = useState(() => (
-    typeof window === 'undefined' || !('IntersectionObserver' in window)
-  ));
+  const [isRevealed, setIsRevealed] = useState(false);
 
   useEffect(() => {
     const element = sectionElement.current;
@@ -26,8 +24,12 @@ export function Section({ id, title, children, className = '' }: SectionProps) {
       }
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
+    element.dataset.observed = '';
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete element.dataset.observed;
+    };
   }, []);
 
   return (

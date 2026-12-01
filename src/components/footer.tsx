@@ -8,7 +8,7 @@ export function Footer() {
         <div>
           <p className="mb-2 text-lg font-semibold">{profile.name}</p>
           <a className="text-link break-all" href={`mailto:${profile.email}`} target="_blank" rel="noopener noreferrer">{profile.email}</a>
-          <p className="mt-5 text-sm text-muted">© {new Date().getFullYear()} {profile.fullName}</p>
+          <p className="mt-5 text-sm text-muted">© {import.meta.env.BUILD_YEAR} {profile.fullName}</p>
         </div>
         <ul className="flex gap-6" aria-label="Social profiles">
           {profile.socialLinks.map(({ label, url }) => {

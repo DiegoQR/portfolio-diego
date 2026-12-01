@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './app';
 import './styles/index.css';
 
@@ -7,4 +7,9 @@ const rootElement = document.getElementById('root');
 
 if (!rootElement) throw new Error('The application root element is missing.');
 
-createRoot(rootElement).render(<StrictMode><App /></StrictMode>);
+const app = <StrictMode><App /></StrictMode>;
+if (rootElement.firstElementChild) {
+  hydrateRoot(rootElement, app);
+} else {
+  createRoot(rootElement).render(app);
+}

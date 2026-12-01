@@ -5,7 +5,15 @@
     "urlImage": "https://res.cloudinary.com/dho0rif9d/image/upload/v1741906694/web-portfolio/projects-screenshots/imagen_2025-03-13_185810809_p2v0cx.png",
     "title": "Niños con Valor (NCV)",
     "description": "A university project in which we developed a system for a child foster NGO that helps them keep records of the children and caregivers in their care. This was the first project in which i learned how to use react by myself",
-    "technologies": ["HTML", "CSS", "Javascript", "React", ".NET", "SQL", "Git"],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      ".NET",
+      "SQL",
+      "Git"
+    ],
     "liveUrl": null,
     "repositoryUrl": "https://github.com/UCB-TallerDeDesarrollo/NCV.git"
   },
@@ -15,7 +23,7 @@
     "urlImage": "https://res.cloudinary.com/dho0rif9d/image/upload/v1745970122/web-portfolio/projects-screenshots/page-preview_ke4y07.png",
     "title": "IP Address Tracker",
     "description": "This was a challenge to build out this IP Address Tracker app and get it looking as close to the design as possible. To get the IP Address locations, I'm using the IP Geolocation API 'ipgeolocation.io' . To generate the map, I'm using LeafletJS. And for the styling of the page I'm using Tailwind CSS.",
-    "technologies": ["HTML", "CSS", "Typescript", "React", "Git"],
+    "technologies": ["HTML", "CSS", "TypeScript", "React", "Git"],
     "liveUrl": "https://ip-address-tracket.netlify.app",
     "repositoryUrl": "https://github.com/DiegoQR/ip-address-tracker.git"
   },
@@ -53,7 +61,7 @@
     "id": "truextend-main-page",
     "isPlaceholder": false,
     "urlImage": "https://res.cloudinary.com/dho0rif9d/image/upload/v1742936636/web-portfolio/projects-screenshots/Captura_de_pantalla_2025-03-25_165638_afhiwv.png",
-    "title": "TRUEXEND Main Page",
+    "title": "TRUEXTEND Main Page",
     "description": "Main page of TRUEXTEND which i worked on in my internship, using .NET and Orchard as CSM to manage the different posts and pages. where i learned how to use Orchard and how to work with .NET Core and overcome to some bugs expanding my knowledge in HTML/CSS and C#",
     "technologies": ["HTML", "CSS", ".NET", "Git"],
     "liveUrl": "https://truextend.com",

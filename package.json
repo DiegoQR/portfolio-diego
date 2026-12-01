@@ -7,9 +7,10 @@
     "node": ">=22.13.0 <23"
   },
   "scripts": {
-    "dev": "vite --host",
+    "dev": "vite",
     "generate:og": "node scripts/generate-og-image.mjs",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
+    "format:check": "prettier --check \"assets/info/*.json\"",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
     "test": "playwright test"
@@ -31,6 +32,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
+    "prettier": "3.10.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.71.1",

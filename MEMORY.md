@@ -28,20 +28,16 @@
 - Download uses assets/CV/Diego Quinones - CV.pdf; original supplied PDF is preserved in assets/.
 
 ## Verification and environment
-- npm run lint passed; production TypeScript/Vite build passed.
-- All 16 Playwright checks passed across desktop Chromium and mobile Chromium emulation.
-- Entrance and hero gyroscope animation changes pass lint and production build; Playwright checks could not launch because the configured Chromium executable is missing from the Windows browser cache.
+- The static production build renders the React homepage to HTML and hydrates interactive controls. Project titles, descriptions and links are visible with JavaScript disabled.
+- `npm run format:check` uses Prettier (dev dependency) on `assets/info/*.json`; project content uses TRUEXTEND, JavaScript and TypeScript.
 - Tests cover real PDF bytes, email/social URLs, keyboard navigation, and 320–1440px layouts.
-- All 16 Playwright checks still pass after the visual redesign; lint and production build pass.
-- Redesigned desktop/mobile screenshots were reviewed; temporary images live under /tmp/opencode/.
-- This WSL environment uses Windows Node 22.23.5/npm 12; Playwright Chromium v1248 is installed in the Windows user cache.
+- The dev server binds to loopback by default; `npm run dev -- --host` explicitly enables LAN access.
 - Standard local setup and browser dependency installation are documented in README.md.
 - Native focusable anchor destinations avoid the browser overriding manually focused headings.
-- Navbar section links and the brand link scroll in the current tab with native smooth scrolling; reduced-motion settings still disable smooth scrolling. Other links, including skip navigation, retain their existing new-tab behavior.
+- Navbar and brand links scroll in the current tab; skip navigation focuses main in that tab. Reduced-motion settings disable smooth scrolling.
 - Open Graph and X/Twitter Card tags in `index.html` use the production origin `https://diegoqr-portfolio.dev` for canonical and social image URLs.
 - `public/og-image.png` is a generated 1200×630 portfolio-branded share image; `npm run generate:og` recreates it without dependencies.
-- All 34 Playwright checks pass across desktop and mobile, including technology-tag icons and styling, decorative education/footer icons, carousel wrap, keyboard close, focus return, and single-image behavior; lint and production build pass.
-- The portfolio PNG is wired as the browser favicon and covered by a Playwright response check. Navigation and project-card tests cover same-tab section links, project actions, images, and fallbacks. Latest lint, test, and build attempts remain blocked by malformed existing `node_modules` files; dependencies were not reinstalled.
+- Lint, production build, JSON format check and all 44 Playwright checks pass on the current release changes (desktop and mobile Chromium). The previously broken dependency installation was repaired.
 
 ## Workflow
 - Propose changes and obtain approval before implementation; notify before installing dependencies.

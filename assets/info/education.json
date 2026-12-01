@@ -5,9 +5,13 @@
     "title": "Professional Degree in Software Systems Engineering",
     "startDate": "2019-02",
     "endDate": "2023-11",
-    "achievements": ["Graduated with honors with a GPA of 4.37 on a 5.0 scale."],
-    "documents": ["https://res.cloudinary.com/dho0rif9d/image/upload/v1742658625/web-portfolio/education-documents/Titulo-provision_nacional_ystwhm.jpg",
-                  "https://res.cloudinary.com/dho0rif9d/image/upload/v1742658404/web-portfolio/education-documents/Licenciatura_UCB_Diego_page-0001_yxfbse.jpg"]
+    "achievements": [
+      "Graduated with honors with a GPA of 4.37 on a 5.0 scale."
+    ],
+    "documents": [
+      "https://res.cloudinary.com/dho0rif9d/image/upload/v1742658625/web-portfolio/education-documents/Titulo-provision_nacional_ystwhm.jpg",
+      "https://res.cloudinary.com/dho0rif9d/image/upload/v1742658404/web-portfolio/education-documents/Licenciatura_UCB_Diego_page-0001_yxfbse.jpg"
+    ]
   },
   {
     "id": "univalle-full-stack",
@@ -15,7 +19,11 @@
     "title": "Diploma in Full Stack Web Development",
     "startDate": "2019-02",
     "endDate": "2023-11",
-    "achievements": ["Built, optimized, and deployed scalable web applications across frontend and backend environments following industry best practices."],
-    "documents": ["https://res.cloudinary.com/dho0rif9d/image/upload/v1795719711/Univalle_-_Full_Stack_Development_Certificado_z7agzb.jpg"]
+    "achievements": [
+      "Built, optimized, and deployed scalable web applications across frontend and backend environments following industry best practices."
+    ],
+    "documents": [
+      "https://res.cloudinary.com/dho0rif9d/image/upload/v1795719711/Univalle_-_Full_Stack_Development_Certificado_z7agzb.jpg"
+    ]
   }
 ]

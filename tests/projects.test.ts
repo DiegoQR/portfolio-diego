@@ -38,10 +38,10 @@ test('shows only available actions and keeps each project image non-interactive'
   const projectCards = page.locator('#projects article.project-card');
   await expect(projectCards).toHaveCount(6);
   const lastCard = projectCards.nth(5);
-  await expect(lastCard.getByRole('heading', { name: 'TRUEXEND Main Page' })).toBeVisible();
-  await expect(lastCard.getByRole('link', { name: 'View live site for TRUEXEND Main Page' }))
+  await expect(lastCard.getByRole('heading', { name: 'TRUEXTEND Main Page' })).toBeVisible();
+  await expect(lastCard.getByRole('link', { name: 'View live site for TRUEXTEND Main Page' }))
     .toHaveAttribute('href', 'https://truextend.com');
-  await expect(lastCard.getByRole('link', { name: 'View GitHub repository for TRUEXEND Main Page' })).toHaveCount(0);
+  await expect(lastCard.getByRole('link', { name: 'View GitHub repository for TRUEXTEND Main Page' })).toHaveCount(0);
   await expect(lastCard.locator('a')).toHaveCount(1);
 
   for (const card of await projectCards.all()) {

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import projects from '../assets/info/projects.json' with { type: 'json' };
 
 test('renders the portfolio and its supplied project entries without runtime errors', async ({ page }) => {
   const errors: string[] = [];
@@ -20,7 +21,7 @@ test('renders the portfolio and its supplied project entries without runtime err
   const linksKeepExpectedTabBehavior = await page.locator('a').evaluateAll((elements) => (
     elements as HTMLAnchorElement[]
   ).every((anchor) => {
-    if (anchor.closest('header')) return !anchor.hasAttribute('target');
+    if (anchor.getAttribute('href')?.startsWith('#')) return !anchor.hasAttribute('target');
     return anchor.target === '_blank'
       && anchor.relList.contains('noopener')
       && anchor.relList.contains('noreferrer');
@@ -87,17 +88,36 @@ test('fits narrow and wide layouts without horizontal overflow', async ({ page }
   }
 });
 
-test('opens keyboard skip navigation in a new tab and respects reduced motion', async ({ page }) => {
+test('skips to main content in the same tab and respects reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.keyboard.press('Tab');
   const skipLink = page.getByRole('link', { name: 'Skip to content' });
   await expect(skipLink).toBeFocused();
-  const popupPromise = page.waitForEvent('popup');
   await page.keyboard.press('Enter');
-  const popup = await popupPromise;
-  await expect(popup).toHaveURL(/#main$/);
-  await expect(popup.getByRole('main')).toBeVisible();
+  await expect(page).toHaveURL(/#main$/);
+  const main = page.getByRole('main');
+  await expect(main).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(main.getByRole('link').first()).toBeFocused();
+  expect(page.context().pages()).toHaveLength(1);
   const scrollBehavior = await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior);
   expect(scrollBehavior).toBe('auto');
+});
+
+test.describe('prerendered homepage', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('serves visible portfolio content and project links without JavaScript', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Diego Quiñones');
+    await expect(page.locator('#projects')).toHaveCSS('opacity', '1');
+    for (const project of projects.filter((entry) => !entry.isPlaceholder)) {
+      const card = page.getByRole('article', { name: project.title, exact: true });
+      await expect(card.getByRole('heading')).toHaveText(project.title);
+      await expect(card.getByText(project.description, { exact: true })).toBeVisible();
+      if (project.liveUrl) await expect(card.getByRole('link', { name: /live site/i })).toHaveAttribute('href', project.liveUrl);
+      if (project.repositoryUrl) await expect(card.getByRole('link', { name: /repository/i })).toHaveAttribute('href', project.repositoryUrl);
+    }
+  });
 });

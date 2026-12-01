@@ -39,7 +39,7 @@ test('opens an accessible education document carousel and wraps image navigation
 test('shows a single education document without carousel navigation controls', async ({ page }) => {
   await page.goto('/');
 
-  const courseTitle = 'Certificate Program in Full Stack Web Development';
+  const courseTitle = 'Diploma in Full Stack Web Development';
   await page.getByRole('button', { name: `Docs for ${courseTitle}` }).click();
 
   const dialog = page.getByRole('dialog', { name: courseTitle });

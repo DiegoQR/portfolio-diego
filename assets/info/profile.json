@@ -9,7 +9,10 @@
   "about": "I graduated with honors in Software Systems Engineering. My background spans web development, mobile app development, algorithm analysis, and quality assurance. I work with agile methodologies and explore how AI tools and agents can support software development.",
   "hobbies": "Outside of work, I enjoy learning about technology and anything new and exciting, playing video games, going to the gym and exercising.",
   "socialLinks": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/diego-alejandro-quinones-rudon/" },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/diego-alejandro-quinones-rudon/"
+    },
     { "label": "GitHub", "url": "https://github.com/DiegoQR" }
   ]
 }
