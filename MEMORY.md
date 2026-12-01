@@ -1,6 +1,6 @@
 # Project Memory
 
-## Current state (2026-11-26)
+## Current state (2026-12-01)
 - GitHub MCP is configured for PAT auth using `GITHUB_PERSONAL_ACCESS_TOKEN`; OAuth is disabled and the secret stays out of `opencode.json`.
 - Project OpenCode config uses `mcp.servers` for Context7 and Chrome DevTools MCP; it runs through `npx` without a project dependency. The Chrome DevTools server handshake timed out in WSL during verification, though its CLI starts successfully.
 - Implemented the approved English-language portfolio in React, TypeScript, Vite, and Tailwind CSS.
@@ -15,7 +15,7 @@
 - Components, sections, data access, types, and styles are separated under src/.
 
 ## Content decisions
-- The `assets/` directory now contains only `CV/` (Diego's CV) and `info/` (all information displayed on the page); other asset folders/concepts were discarded.
+- `assets/` contains `CV/` (Diego's CV), `info/` (portfolio content), and `image/web-portfolio-icon.png` (the site favicon).
 - User-confirmed biography details, skills, languages, and social profiles live in assets/info/.
 - Hobbies: learning about technology and anything new and exciting, video games, and drawing.
 - Languages: Spanish (native), English (fluent).
@@ -37,10 +37,11 @@
 - This WSL environment uses Windows Node 22.23.5/npm 12; Playwright Chromium v1248 is installed in the Windows user cache.
 - Standard local setup and browser dependency installation are documented in README.md.
 - Native focusable anchor destinations avoid the browser overriding manually focused headings.
-- All rendered and data-driven anchor links open in a new tab with `noopener noreferrer`; tests cover link attributes and section/skip-link behavior.
+- Navbar section links and the brand link scroll in the current tab with native smooth scrolling; reduced-motion settings still disable smooth scrolling. Other links, including skip navigation, retain their existing new-tab behavior.
 - Open Graph and X/Twitter Card tags are in `index.html`; production builds must set `VITE_SITE_URL` for absolute canonical and social image URLs.
 - `public/og-image.png` is a generated 1200×630 portfolio-branded share image; `npm run generate:og` recreates it without dependencies.
 - All 34 Playwright checks pass across desktop and mobile, including technology-tag icons and styling, decorative education/footer icons, carousel wrap, keyboard close, focus return, and single-image behavior; lint and production build pass.
+- The portfolio PNG is wired as the browser favicon and covered by a Playwright response check. Navigation tests cover same-tab section/brand links and current-tab behavior; latest lint, test, and build attempts remain blocked by malformed existing `node_modules` files. Dependencies were not reinstalled.
 
 ## Workflow
 - Propose changes and obtain approval before implementation; notify before installing dependencies.

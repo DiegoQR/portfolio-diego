@@ -18,15 +18,29 @@ test('renders the portfolio without runtime errors or invented projects', async 
   await expect(page.locator('#projects article')).toHaveCount(0);
   await expect(page.locator('#projects a')).toHaveCount(0);
   await expect(page.locator('#education summary')).toHaveCount(0);
-  const linksOpenSafelyInNewTabs = await page.locator('a').evaluateAll((elements) => (
+  const linksKeepExpectedTabBehavior = await page.locator('a').evaluateAll((elements) => (
     elements as HTMLAnchorElement[]
-  ).every((anchor) => (
-    anchor.target === '_blank'
-    && anchor.relList.contains('noopener')
-    && anchor.relList.contains('noreferrer')
-  )));
-  expect(linksOpenSafelyInNewTabs).toBe(true);
+  ).every((anchor) => {
+    if (anchor.closest('header')) return !anchor.hasAttribute('target');
+    return anchor.target === '_blank'
+      && anchor.relList.contains('noopener')
+      && anchor.relList.contains('noreferrer');
+  }));
+  expect(linksKeepExpectedTabBehavior).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('serves the portfolio icon as a PNG favicon', async ({ page }) => {
+  await page.goto('/');
+
+  const favicon = page.locator('link[rel="icon"]');
+  await expect(favicon).toHaveAttribute('type', 'image/png');
+  const faviconUrl = await favicon.getAttribute('href');
+  expect(faviconUrl).toBeTruthy();
+
+  const iconResponse = await page.request.get(new URL(faviconUrl!, page.url()).toString());
+  expect(iconResponse.ok()).toBe(true);
+  expect([...(await iconResponse.body()).subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
 });
 
 test('shows technology icons and distinct tags for tech stack and soft skills', async ({ page }) => {
