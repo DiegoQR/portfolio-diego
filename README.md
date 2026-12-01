@@ -15,13 +15,7 @@ Open the local URL printed by Vite. For a production preview, run `npm run build
 
 ## Social sharing
 
-The page includes Open Graph and X/Twitter Card metadata plus a 1200×630 PNG preview at `/og-image.png`. Set `VITE_SITE_URL` to the public HTTPS site origin (without a trailing slash) when building for production so canonical and image URLs are absolute. For example:
-
-```sh
-VITE_SITE_URL=https://portfolio.example.com npm run build
-```
-
-In PowerShell, set `$env:VITE_SITE_URL = "https://portfolio.example.com"` before running `npm run build`. Run `npm run generate:og` to recreate the image after changing its design.
+The page includes Open Graph and X/Twitter Card metadata plus a 1200×630 PNG preview at `/og-image.png`. Canonical and social-sharing URLs use the production origin `https://diegoqr-portfolio.dev`; no environment variable is needed when building. Run `npm run generate:og` to recreate the image after changing its design.
 
 Social networks cache link previews; after publishing or changing the image, use each platform’s link debugger or wait for its cache to refresh.
 

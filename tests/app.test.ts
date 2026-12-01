@@ -60,13 +60,14 @@ test('shows technology icons and distinct tags for tech stack and soft skills', 
 test('publishes social metadata and serves the 1200×630 preview image', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\//);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://diegoqr-portfolio.dev/');
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://diegoqr-portfolio.dev/');
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Diego Quiñones | Software Developer');
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
   const openGraphImage = await page.locator('meta[property="og:image"]').getAttribute('content');
   const twitterImage = await page.locator('meta[name="twitter:image"]').getAttribute('content');
-  expect(openGraphImage).toContain('/og-image.png');
+  expect(openGraphImage).toBe('https://diegoqr-portfolio.dev/og-image.png');
   expect(twitterImage).toBe(openGraphImage);
 
   const imageResponse = await page.request.get(new URL('/og-image.png', page.url()).toString());

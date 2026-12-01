@@ -38,7 +38,7 @@
 - Standard local setup and browser dependency installation are documented in README.md.
 - Native focusable anchor destinations avoid the browser overriding manually focused headings.
 - Navbar section links and the brand link scroll in the current tab with native smooth scrolling; reduced-motion settings still disable smooth scrolling. Other links, including skip navigation, retain their existing new-tab behavior.
-- Open Graph and X/Twitter Card tags are in `index.html`; production builds must set `VITE_SITE_URL` for absolute canonical and social image URLs.
+- Open Graph and X/Twitter Card tags in `index.html` use the production origin `https://diegoqr-portfolio.dev` for canonical and social image URLs.
 - `public/og-image.png` is a generated 1200×630 portfolio-branded share image; `npm run generate:og` recreates it without dependencies.
 - All 34 Playwright checks pass across desktop and mobile, including technology-tag icons and styling, decorative education/footer icons, carousel wrap, keyboard close, focus return, and single-image behavior; lint and production build pass.
 - The portfolio PNG is wired as the browser favicon and covered by a Playwright response check. Navigation tests cover same-tab section/brand links and current-tab behavior; latest lint, test, and build attempts remain blocked by malformed existing `node_modules` files. Dependencies were not reinstalled.
