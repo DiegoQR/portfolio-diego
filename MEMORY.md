@@ -20,11 +20,11 @@
 - Hobbies: learning about technology and anything new and exciting, video games, and drawing.
 - Languages: Spanish (native), English (fluent).
 - Work history and education were transcribed from the supplied CV; education dates match it.
-- assets/info/projects.json contains a template marked isPlaceholder; placeholders are not published.
-- Projects displays an empty state until real project details are supplied.
+- assets/info/projects.json contains six user-supplied projects; unavailable live or repository URLs are null.
+- Projects displays responsive cards with screenshots, descriptions, technology tags/icons, and only available action links. Screenshots are not links and use an accessible fallback if unavailable.
 - Missing project URLs hide their buttons; education image URLs are stored as strings in education.json.
 - Each education Docs button opens an accessible, centered wrapping image carousel dialog; its Docs control includes a decorative, 1.25em react-icons file-text icon. Footer LinkedIn and GitHub links use decorative, 1.25em brand icons.
-- My Tech Stack tags use technology-specific decorative icons; Tech Stack and Soft Skills use the filled instrument-label tag style. Project technology tags retain the original styling.
+- My Tech Stack and project technology tags use decorative icons and the filled instrument-label style; Soft Skills use the same tag style.
 - Download uses assets/CV/Diego Quinones - CV.pdf; original supplied PDF is preserved in assets/.
 
 ## Verification and environment
@@ -41,7 +41,7 @@
 - Open Graph and X/Twitter Card tags in `index.html` use the production origin `https://diegoqr-portfolio.dev` for canonical and social image URLs.
 - `public/og-image.png` is a generated 1200×630 portfolio-branded share image; `npm run generate:og` recreates it without dependencies.
 - All 34 Playwright checks pass across desktop and mobile, including technology-tag icons and styling, decorative education/footer icons, carousel wrap, keyboard close, focus return, and single-image behavior; lint and production build pass.
-- The portfolio PNG is wired as the browser favicon and covered by a Playwright response check. Navigation tests cover same-tab section/brand links and current-tab behavior; latest lint, test, and build attempts remain blocked by malformed existing `node_modules` files. Dependencies were not reinstalled.
+- The portfolio PNG is wired as the browser favicon and covered by a Playwright response check. Navigation and project-card tests cover same-tab section links, project actions, images, and fallbacks. Latest lint, test, and build attempts remain blocked by malformed existing `node_modules` files; dependencies were not reinstalled.
 
 ## Workflow
 - Propose changes and obtain approval before implementation; notify before installing dependencies.

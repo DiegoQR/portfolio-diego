@@ -20,6 +20,7 @@ export interface EducationEntry {
 export interface Project {
   id: string;
   isPlaceholder: boolean;
+  urlImage?: string | null;
   title: string;
   description: string;
   technologies: string[];

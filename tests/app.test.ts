@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('renders the portfolio without runtime errors or invented projects', async ({ page }) => {
+test('renders the portfolio and its supplied project entries without runtime errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
@@ -15,8 +15,7 @@ test('renders the portfolio without runtime errors or invented projects', async 
   await expect(page.getByText('Native', { exact: true })).toBeVisible();
   await expect(page.getByText('English', { exact: true })).toBeVisible();
   await expect(page.getByText('Fluent', { exact: true })).toBeVisible();
-  await expect(page.locator('#projects article')).toHaveCount(0);
-  await expect(page.locator('#projects a')).toHaveCount(0);
+  await expect(page.locator('#projects article.project-card')).toHaveCount(6);
   await expect(page.locator('#education summary')).toHaveCount(0);
   const linksKeepExpectedTabBehavior = await page.locator('a').evaluateAll((elements) => (
     elements as HTMLAnchorElement[]
